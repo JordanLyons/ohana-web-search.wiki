@@ -107,7 +107,7 @@ You can skip to the [create an app on Heroku](https://github.com/codeforamerica/
 If you don't already have a GitHub account, [sign up](https://github.com) for one, then sign in.
 
 Go to [https://github.com/codeforamerica/ohana-web-search](https://github.com/codeforamerica/ohana-web-search) and click on the `Clone in Desktop` button (see screenshot below). If prompted to download "GitHub for Mac" or "GitHub for Windows," do so and install the app.
-![clone in desktop button on GitHub](https://www.evernote.com/shard/s4/sh/1f7bff50-7617-4a9d-b828-2accf3a95807/49742a31d0cc34dd98e860801232c63b/deep/0/codeforamerica-ohana-api.png)
+![clone in desktop button on GitHub](https://www.evernote.com/shard/s4/sh/0f09e4f8-56de-4aeb-8360-6645f238bd2a/a85d154473c5203fcb1672f7caa083b1/deep/0/codeforamerica-ohana-web-search.png)
 
 Once GitHub is installed and running, log in with your GitHub credentials.
 
