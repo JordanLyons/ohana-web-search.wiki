@@ -1,4 +1,4 @@
-# Fast track for advanced users
+# Fast track
 If you've successfully deployed apps to Heroku on the computer you're using now, simply run these commands from the directory of your choice:
 
 Copy the app to your computer:
@@ -167,7 +167,7 @@ $ heroku config:set SECRET_TOKEN=your_other_random_string
 ![random string generator](https://www.evernote.com/shard/s4/sh/91fb76cd-3eed-4bf0-a40e-fa1d13cd3bb8/b37aba6edfc5990850308bad0df1a739/deep/0/Random-String-Generator---The-Lost-Site.png)
 
 ## Install the required add-ons
-Heroku add-ons provide a very convenient and easy way to use various development tools. [Mandrill by MailChimp](https://addons.heroku.com/mandrill) is used to send emails to you when people submit feedback from the site.
+Heroku add-ons provide a very convenient and easy way to use various development tools. [Mandrill by MailChimp](https://addons.heroku.com/mandrill) is used to send emails to you when people submit feedback from the site. [Memcachier](https://addons.heroku.com/memcachier) allows you to cache various portions of the site to speed it up, and so you don't have to make a new API request for every page visit. [New Relic](https://addons.heroku.com/newrelic) is a great monitoring tool that can also be used to make sure your Heroku app never goes to sleep, even if it's only using 1 dyno.
 ```
 $ heroku addons:add memcachier
 $ heroku addons:add newrelic
