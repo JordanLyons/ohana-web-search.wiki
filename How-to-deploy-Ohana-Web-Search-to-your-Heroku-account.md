@@ -98,7 +98,7 @@ $ ls
 
 Now that we've covered a few Unix basics, you can clone the app:
 ```git
-$ git clone https://github.com/codeforamerica/ohana-web-search && cd ohana-api
+$ git clone https://github.com/codeforamerica/ohana-web-search && cd ohana-web-search
 ```
 You can skip to the [create an app on Heroku](https://github.com/codeforamerica/ohana-web-search/wiki/How-to-deploy-Ohana-Web-Search-to-your-Heroku-account#create-an-app-on-heroku) section now.
 
@@ -111,7 +111,7 @@ Go to [https://github.com/codeforamerica/ohana-web-search](https://github.com/co
 
 Once GitHub is installed and running, log in with your GitHub credentials.
 
-If GitHub for Mac or Windows doesn't automatically start cloning ohana-api, go back to [https://github.com/codeforamerica/ohana-web-search](https://github.com/codeforamerica/ohana-web-search) and click on the `Clone in Desktop` button. On Windows, if you get a prompt asking you if you want to allow the website to open a program, click `Allow`. On Windows, the GitHub app should now start cloning ohana-api. When it's done, you will have an `ohana-api` folder under `/Documents/GitHub` in your user's home directory. On a Mac, GitHub lets you choose the destination folder. 
+If GitHub for Mac or Windows doesn't automatically start cloning ohana-web-search, go back to [https://github.com/codeforamerica/ohana-web-search](https://github.com/codeforamerica/ohana-web-search) and click on the `Clone in Desktop` button. On Windows, if you get a prompt asking you if you want to allow the website to open a program, click `Allow`. On Windows, the GitHub app should now start cloning ohana-web-search. When it's done, you will have an `ohana-web-search` folder under `/Documents/GitHub` in your user's home directory. On a Mac, GitHub lets you choose the destination folder. 
 
 On Windows, go to the "ohana-web-search" folder by entering this command in Git Bash:
 ```
@@ -181,7 +181,7 @@ $ git push heroku master
 ```
 If you get a message that the authenticity of the host `heroku.com` can't be established, type `yes`.
 
-If it starts pushing, you can skip to the [next step](https://github.com/codeforamerica/ohana-api/wiki/_preview#run-the-setup-script).
+If it starts pushing, you can skip to the [next step](https://github.com/codeforamerica/wiki/How-to-deploy-Ohana-Web-Search-to-your-Heroku-account#launch-the-app).
 
 If instead, you get `Permission denied (publickey)`, it means Heroku can't find your SSH key. Generate a new key by running this command:
 ```
