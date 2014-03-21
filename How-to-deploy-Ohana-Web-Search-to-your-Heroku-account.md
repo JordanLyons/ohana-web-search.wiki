@@ -142,7 +142,7 @@ $ heroku config:set OHANA_API_ENDPOINT=your_api_url/api
 ```
 `your_api_url/api` would be something like `http://ohanapi.herokuapp.com/api`
 
-The next one will set the `DOMAIN_NAME` variable that is used to set a cookie for the Google Translate feature:
+The next one will set the `DOMAIN_NAME` variable that is used to [set a cookie for the Google Translate feature](https://github.com/codeforamerica/ohana-web-search/blob/master/app/controllers/application_controller.rb):
 ```
 $ heroku config:set DOMAIN_NAME=herokuapp.com
 ```
