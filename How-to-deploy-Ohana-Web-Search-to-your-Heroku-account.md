@@ -1,0 +1,221 @@
+# Fast track for advanced users
+If you've successfully deployed apps to Heroku on the computer you're using now, simply run these commands from the directory of your choice:
+
+Copy the app to your computer:
+```bash
+$ git clone https://github.com/codeforamerica/ohana-web-search && cd ohana-web-search
+```
+Create your app on Heroku:
+```bash
+$ heroku apps:create your_app_name
+```
+Set up the necessary environment variables and add-ons on Heroku:
+```
+$ script/setup_heroku -a your_app_name -o your_api_endpoint
+```
+The assumption here is that you want to deploy Ohana Web Search so that you can search for your own data that you are exposing via your own instance of [Ohana API](https://github.com/codeforamerica/ohana-api/). If that's the case, `your_api_endpoint` should be set to the endpoint of your Ohana API instance. Make sure you are using a full URL, including the `/api` path. If you haven't yet deployed your own instance of the API, and you just want to see if you can successfully deploy Ohana Web Search, you can set it to point to our demo API: http://ohanapi.herokuapp.com/api
+
+Once you've deployed your instance of the API, you can change the endpoint that Ohana Web Search points to at any time by running the following command:
+```
+heroku config:set OHANA_API_ENDPOINT=your_api_endpoint -a your_app_name
+```
+
+# Beginners
+Don't be daunted by the length of this tutorial. I'm very thorough and I explain things along the way so you're not just blindly running commands.
+
+## Setup
+### Sign up for a Heroku account
+1. Go to [http://heroku.com](http://heroku.com) and sign up for an account.
+2. Click on the link in the email from Heroku to confirm your account.
+3. Visit your [Heroku account](https://dashboard.heroku.com/account) page.
+4. Scroll all the way down to the Billing section, and click on "Add Credit Card."
+A credit card is required to be able to add the necessary add-ons (even the free ones).
+
+### Download and install the Heroku toolbelt for your OS
+Instructions for Windows: https://toolbelt.heroku.com/windows
+
+Instructions for Mac: https://toolbelt.heroku.com/osx
+
+### Set up your Heroku account on your local machine
+
+Launch the command line application on your computer.
+
+**Mac**: Launch the application called `Terminal`, which is installed by default on all Macs. You can find it in the `Utilities` folder inside the `Applications` folder ([screenshot](http://www.moncefbelyamani.com/images/utilities-terminal.jpg)). You can also use Spotlight (click on the magnifying glass icon at the top right of your Mac's screen) to search for "Terminal", then press return to launch it. [iTerm2](http://www.iterm2.com/#/section/home) is another popular command line application for Mac.
+
+**Windows**: Launch the `Git Bash` application that was installed by the Heroku toolbelt. There should be a shortcut to the `Git Bash` app on your Desktop ([screenshot of the icon](http://d.pr/i/X9gP)). If the commands in the sections below don't work in Git Bash, you might have to use `cmd.exe`. To launch `cmd.exe` (or MS-DOS), follow the instructions [here](http://www.computerhope.com/issues/chdos.htm) for the version of Windows you are using.
+
+From now on, you will be copying and pasting (or typing) a lot of commands in your command line app. They will be designated in this tutorial like so:
+
+```
+$ some command you will run
+```
+Whether you're using Terminal on a Mac or Git Bash on Windows, the `$` will appear automatically at the end of the [command prompt](http://en.wikipedia.org/wiki/Command-line_interface#Command_prompt) after every command that you run. If you're using `cmd.exe` on Windows instead of Git Bash, the prompt will end with the `>` sign. For example, `C:\WINDOWS>`, as seen in this [screenshot](http://workbench.cadenhead.org/book/java2411/jdkhelp2.shtml).
+
+You will not be copying and pasting or typing the `$`, only what comes after it. After entering the command, you will press "return" or "enter" on your keyboard to execute the command.
+
+## Log in to Heroku via the command line
+```
+$ heroku login
+```
+Enter your Heroku email and password.
+
+Press `Y` if you see this message about a public key:
+```
+Could not find an existing public key.
+Would you like to generate one? [Yn]
+```
+
+## Clone the Ohana Web Search repo to your computer
+You can either do this via the command line or via github.com. If you don't already have a GitHub account or the GitHub application for Mac or Windows, then the command line will probably be faster.
+
+**Command Line**:
+
+Go to the directory (or folder) where you want to save the code for the ohana-web-search repository. I like to save all the projects I'm working on in a folder called "projects." Whether you're using Terminal on a Mac, or Git Bash on Windows, if your "projects" folder is in your "Documents" folder, you would go to it with this command:
+```
+$ cd ~/Documents/projects
+```
+`cd` stands for "change directory", and the tilde `~` is a Unix shortcut for your user's [home directory](http://en.wikipedia.org/wiki/Home_directory).
+
+If you don't already have a folder called "projects," you can create it with this command:
+```
+$ mkdir projects
+```
+If you're not already in the "Documents" folder, you can go to the "Documents" folder and create the "projects" folder in it with one command by using the handy `&&` in Unix, which lets you combine commands like so:
+
+```
+$ cd ~/Documents && mkdir projects
+```
+To see which folder you're in at any given time, use this command:
+```
+$ pwd
+```
+`pwd` stands for "print working directory."
+
+To view the contents of a directory:
+```
+$ ls
+```
+
+Now that we've covered a few Unix basics, you can clone the app:
+```git
+$ git clone https://github.com/codeforamerica/ohana-web-search && cd ohana-api
+```
+You can skip to the [create an app on Heroku](https://github.com/codeforamerica/ohana-web-search/wiki/How-to-deploy-Ohana-Web-Search-to-your-Heroku-account#create-an-app-on-heroku) section now.
+
+**GitHub**:
+
+If you don't already have a GitHub account, [sign up](https://github.com) for one, then sign in.
+
+Go to [https://github.com/codeforamerica/ohana-web-search](https://github.com/codeforamerica/ohana-web-search) and click on the `Clone in Desktop` button (see screenshot below). If prompted to download "GitHub for Mac" or "GitHub for Windows," do so and install the app.
+![clone in desktop button on GitHub](https://www.evernote.com/shard/s4/sh/1f7bff50-7617-4a9d-b828-2accf3a95807/49742a31d0cc34dd98e860801232c63b/deep/0/codeforamerica-ohana-api.png)
+
+Once GitHub is installed and running, log in with your GitHub credentials.
+
+If GitHub for Mac or Windows doesn't automatically start cloning ohana-api, go back to [https://github.com/codeforamerica/ohana-web-search](https://github.com/codeforamerica/ohana-web-search) and click on the `Clone in Desktop` button. On Windows, if you get a prompt asking you if you want to allow the website to open a program, click `Allow`. On Windows, the GitHub app should now start cloning ohana-api. When it's done, you will have an `ohana-api` folder under `/Documents/GitHub` in your user's home directory. On a Mac, GitHub lets you choose the destination folder. 
+
+On Windows, go to the "ohana-web-search" folder by entering this command in Git Bash:
+```
+$ cd ~/Documents/GitHub/ohana-web-search
+```
+On a Mac, if you chose a different destination, `cd` to it in Terminal.
+
+## Create an app on Heroku
+```
+$ heroku create
+```
+This will create an app with a random name, Make a note of your app name, as you will need it in the next step. If you prefer to name your app yourself, specify it with this command:
+```
+$ heroku create:apps your_app_name
+```
+From now on, all the Heroku commands you will run will assume that you only have one app in your Heroku account. If you have multiple apps in your Heroku account, you will need to append the app name to the end of the command, like this:
+```
+$ heroku command --app your_app_name
+```
+
+## Set the required environment variables on Heroku
+Environment variables allow you to keep sensitive and confidential information such as passwords, API keys, and secret tokens out of your public GitHub repository. They also allow you to define parameters that could change depending on the environment. For example, since the Ohana API is an open-source project that can be deployed by different people on different domain names, we wouldn't want to hardcode the URL for the API. So, in the [ohanapi.rb](https://github.com/codeforamerica/ohana-web-search/blob/master/config/initializers/ohanapi.rb#L8) file, instead of setting `config.api_endpoint` to `http://ohanapi.herokuapp.com/api` (which is the URL of the original Ohana API), we tell it to look first in `ENV["OHANA_API_ENDPOINT"]` to let people like you, who want to deploy their own version of the API, to set the `OHANA_API_ENDPOINT` environment variable to their own API URL. Read more about this recommended practice in the [Config section of The Twelve-Factor App](http://12factor.net/config).
+
+Now that we understand why, let's set our first environment variable, `OHANA_API_ENDPOINT`:
+
+```
+$ heroku config:set OHANA_API_ENDPOINT=your_api_url/api
+```
+`your_api_url/api` would be something like `http://ohanapi.herokuapp.com/api`
+
+The next one will set the `DOMAIN_NAME` variable that is used to set a cookie for the Google Translate feature:
+```
+$ heroku config:set DOMAIN_NAME=herokuapp.com
+```
+Next, we will set the `CANONICAL_URL` variable that will come in handy if you ever set up a custom domain name for your Heroku app. You can read more about this variable in [production.rb](https://github.com/codeforamerica/ohana-web-search/blob/master/config/environments/production.rb#L4-52):
+```
+$ heroku config:set CANONICAL_URL=your_app_name.herokuapp.com
+```
+Note that even if you're still using the `herokuapp.com` domain, you still need to set `CANONICAL_URL`, otherwise your site will never load.
+
+The next variable requires that you generate a random 128-character string. There are many ways to [generate a random string from the command line](http://www.howtogeek.com/howto/30184/). Here is one of them that should work on both Mac and Windows:
+```
+$ cat /dev/random | LC_CTYPE=C tr -dc "[:alnum:]" | head -c 128 && echo
+```
+If that doesn't work, you can generate a random string on the [Random String Generator](http://thelostsite.net/tools/random-string-generator/) website. Type in "128" in the "String Length" field, uncheck the "Uppercase Letters (A-Z)" checkbox, then click the "Generate" button, as seen in the screenshot below. 
+
+Whether you generated the string from the command line or the website, copy the string, then paste it after the `=` in the command below:
+
+```
+$ heroku config:set SECRET_TOKEN=your_other_random_string
+```
+
+![random string generator](https://www.evernote.com/shard/s4/sh/91fb76cd-3eed-4bf0-a40e-fa1d13cd3bb8/b37aba6edfc5990850308bad0df1a739/deep/0/Random-String-Generator---The-Lost-Site.png)
+
+## Install the required add-ons
+Heroku add-ons provide a very convenient and easy way to use various development tools. [Mandrill by MailChimp](https://addons.heroku.com/mandrill) is used to send emails to you when people submit feedback from the site.
+```
+$ heroku addons:add memcachier
+$ heroku addons:add newrelic
+$ heroku addons:add mandrill
+```
+
+## Push the code to Heroku
+You are now finally ready to push to Heroku:
+```
+$ git push heroku master
+```
+If you get a message that the authenticity of the host `heroku.com` can't be established, type `yes`.
+
+If it starts pushing, you can skip to the [next step](https://github.com/codeforamerica/ohana-api/wiki/_preview#run-the-setup-script).
+
+If instead, you get `Permission denied (publickey)`, it means Heroku can't find your SSH key. Generate a new key by running this command:
+```
+$ ssh-keygen -t rsa -C "your_email@example.com"
+```
+Press `enter` when you see this prompt:
+```
+Enter file in which to save the key:
+```
+Enter a passphrase when prompted, and then enter it again to confirm. Your passphrase can, and should, include spaces to make it harder to crack. See this GitHub article on [working with SSH key passphrases](https://help.github.com/articles/working-with-ssh-key-passphrases). 
+
+Add your SSH key to your Heroku account:
+```
+$ heroku keys:add ~/.ssh/id_rsa.pub
+```
+Then try to push again. Press the `up` arrow key until you get to `git push heroku master`, then press `return`.
+
+### A note on passphrases
+On a Mac, follow the aforementioned GitHub article to avoid having to enter the passphrase every time you want to push to Heroku or GitHub. 
+
+On Windows, it doesn't seem to be as user-friendly (for development in general, OS X is recommended over Windows). Once you've launched Git Bash, you can set your passphrase once, and it will remember it as long as you keep Git Bash running. Once you quit and relaunch Git Bash, you will need to enter your passphrase again. If you know a way around this, please feel free to edit this Wiki page.
+
+Tell Git Bash to remember your passphrase for the session:
+```
+$ eval $(ssh-agent)
+$ ssh-add
+```
+
+## Launch the app
+Once the setup is done, launch the app:
+```
+$ heroku open
+```
+If all went well, you should see a web page like this:
+![Ohana Web Search](http://cl.ly/image/1F0h3t3f1Z08/Screen%20Shot%202014-03-21%20at%2012.18.34%20AM.png)
+
+Congrats!
