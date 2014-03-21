@@ -181,7 +181,7 @@ $ git push heroku master
 ```
 If you get a message that the authenticity of the host `heroku.com` can't be established, type `yes`.
 
-If it starts pushing, you can skip to the [next step](https://github.com/codeforamerica/wiki/How-to-deploy-Ohana-Web-Search-to-your-Heroku-account#launch-the-app).
+If it starts pushing, you can skip to the [next step](https://github.com/codeforamerica/ohana-web-search/wiki/How-to-deploy-Ohana-Web-Search-to-your-Heroku-account#launch-the-app).
 
 If instead, you get `Permission denied (publickey)`, it means Heroku can't find your SSH key. Generate a new key by running this command:
 ```
