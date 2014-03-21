@@ -1,1 +1,2 @@
-Welcome to the human_services_finder wiki!
+###Deployment
+[[How to deploy Ohana Web Search to your Heroku account]]
