@@ -26,6 +26,14 @@ Once you've deployed your instance of the API, you can change the endpoint that 
 heroku config:set OHANA_API_ENDPOINT=your_api_endpoint -a your_app_name
 ```
 
+The `setup_heroku` script above will take a few minutes to run, and when it's done, you'll see the following messages:
+
+```
+All done pushing code.
+You can now visit your site at http://your_app_name.herokuapp.com
+```
+Visit your site to make sure everything went well.
+
 # Beginners
 Don't be daunted by the length of this tutorial. I'm very thorough and I explain things along the way so you're not just blindly running commands.
 
