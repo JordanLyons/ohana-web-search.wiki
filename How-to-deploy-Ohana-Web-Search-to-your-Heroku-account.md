@@ -34,11 +34,11 @@ You can now visit your site at http://your_app_name.herokuapp.com
 ```
 Visit your site to make sure everything went well.
 
-If everything went correctly you should see a placeholder site that looks like this:
+If something went wrong and you see a placeholder site that looks like:
 
 ![Heroku placeholder site](http://i.imgur.com/1gy83le.png)
 
-It's now time to [jump to pushing your code to heroku](https://github.com/codeforamerica/ohana-web-search/wiki/How-to-deploy-Ohana-Web-Search-to-your-Heroku-account#push-the-code-to-heroku)
+Jump to the [pushing your code to heroku](https://github.com/codeforamerica/ohana-web-search/wiki/How-to-deploy-Ohana-Web-Search-to-your-Heroku-account#push-the-code-to-heroku) section.
 
 # Beginners
 Don't be daunted by the length of this tutorial. I'm very thorough and I explain things along the way so you're not just blindly running commands.
