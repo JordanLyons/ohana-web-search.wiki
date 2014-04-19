@@ -40,6 +40,8 @@ If something went wrong and you see a placeholder site that looks like:
 
 Jump to the [pushing your code to heroku](https://github.com/codeforamerica/ohana-web-search/wiki/How-to-deploy-Ohana-Web-Search-to-your-Heroku-account#push-the-code-to-heroku) section.
 
+Jump to the [Google Analytics](https://github.com/codeforamerica/ohana-web-search/wiki/How-to-deploy-Ohana-Web-Search-to-your-Heroku-account#google-analytics) section if you want to set that up for your instance.
+
 # Beginners
 Don't be daunted by the length of this tutorial. I'm very thorough and I explain things along the way so you're not just blindly running commands.
 
@@ -239,3 +241,10 @@ If all went well, you should see a web page like this:
 ![Ohana Web Search](http://cl.ly/image/1F0h3t3f1Z08/Screen%20Shot%202014-03-21%20at%2012.18.34%20AM.png)
 
 Congrats!
+
+## Google Analytics
+If you have a Google Analytics account you want to use with your app, just configure your Google Analytics ID environment variable on Heroku:
+```
+$ heroku config:set GOOGLE_ANALYTICS_ID=your_id -a your_app_name
+```
+An example ID is `UA-40905632-1`.
