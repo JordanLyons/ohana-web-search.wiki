@@ -1,5 +1,7 @@
 # Fast track
-If you've successfully deployed apps to Heroku on the computer you're using now, simply run these commands from the directory of your choice:
+If you've successfully deployed apps to Heroku on the computer you're using now, simply run the following commands from the directory of your choice.
+
+The assumption here is that you want to deploy [Ohana Web Search](https://github.com/codeforamerica/ohana-web-search/) so that you can search for your own data that you are exposing via your own instance of [Ohana API](https://github.com/codeforamerica/ohana-api/). If that's the case, in the instructions that follow, set `your_api_endpoint` to the endpoint URL of your Ohana API instance. Make sure you are using a full URL, including the `/api` path. If you haven't yet deployed your own instance of the API, and you just want to see if you can successfully deploy Ohana Web Search, you can set it to point to our demo API URL: http://ohana-api-demo.herokuapp.com/api
 
 Copy the app to your computer:
 ```bash
@@ -13,13 +15,11 @@ Set up the necessary environment variables and add-ons on Heroku:
 ```
 $ script/setup_heroku -a your_app_name -o your_api_endpoint
 ```
-If you get a `permission denied` message, set the correct permissions:
-```
-chmod -R 755 script
-```
-then run `script/setup_heroku -a your_app_name -o your_api_endpoint` again.
-
-The assumption here is that you want to deploy Ohana Web Search so that you can search for your own data that you are exposing via your own instance of [Ohana API](https://github.com/codeforamerica/ohana-api/). If that's the case, `your_api_endpoint` should be set to the endpoint of your Ohana API instance. Make sure you are using a full URL, including the `/api` path. If you haven't yet deployed your own instance of the API, and you just want to see if you can successfully deploy Ohana Web Search, you can set it to point to our demo API: http://ohana-api-demo.herokuapp.com/api
+> Note: If you get a `permission denied` message, set the correct permissions:
+> ```
+> chmod -R 755 script
+> ```
+> and run `script/setup_heroku -a your_app_name -o your_api_endpoint` again.
 
 Once you've deployed your instance of the API, you can change the endpoint that Ohana Web Search points to at any time by running the following command:
 ```
