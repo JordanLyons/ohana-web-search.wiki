@@ -15,11 +15,6 @@ Set up the necessary environment variables and add-ons on Heroku:
 ```
 $ script/setup_heroku -a your_app_name -o your_api_endpoint
 ```
-> Note: If you get a `permission denied` message, set the correct permissions:
-> ```
-> chmod -R 755 script
-> ```
-> and run `script/setup_heroku -a your_app_name -o your_api_endpoint` again.
 
 Once you've deployed your instance of the API, you can change the endpoint that Ohana Web Search points to at any time by running the following command:
 ```
