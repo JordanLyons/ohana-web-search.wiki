@@ -29,12 +29,11 @@ You can now visit your site at http://your_app_name.herokuapp.com
 ```
 Visit your site to make sure everything went well.
 
-If something went wrong and you see a placeholder site that looks like:
+If something went wrong and you see a placeholder site that looks like the screenshot below, then jump to the [pushing your code to heroku](https://github.com/codeforamerica/ohana-web-search/wiki/How-to-deploy-Ohana-Web-Search-to-your-Heroku-account#push-the-code-to-heroku) section.
 
 ![Heroku placeholder site](http://i.imgur.com/1gy83le.png)
 
-Jump to the [pushing your code to heroku](https://github.com/codeforamerica/ohana-web-search/wiki/How-to-deploy-Ohana-Web-Search-to-your-Heroku-account#push-the-code-to-heroku) section.
-
+## Additional optional configuration
 Jump to the [Google Analytics](https://github.com/codeforamerica/ohana-web-search/wiki/How-to-deploy-Ohana-Web-Search-to-your-Heroku-account#google-analytics) section if you want to set that up for your instance.
 
 Jump to the [Time Zone configuration](https://github.com/codeforamerica/ohana-web-search/wiki/How-to-deploy-Ohana-Web-Search-to-your-Heroku-account#time-zone-configuration) section if you want to set that up for your instance.
@@ -239,14 +238,15 @@ If all went well, you should see a web page like this:
 
 Congrats!
 
-## Google Analytics
+## Additional optional configuration
+### Google Analytics
 If you have a Google Analytics account you want to use with your app, just configure your Google Analytics ID environment variable on Heroku:
 ```
 $ heroku config:set GOOGLE_ANALYTICS_ID=your_id -a your_app_name
 ```
 An example ID is `UA-40905632-1`.
 
-## Time Zone configuration
+### Time Zone configuration
 When you visit a location ([example](http://ohana-web-search-demo.herokuapp.com/organizations/salvation-army/south-san-francisco-citadel-corps)), the `Last updated` time that is displayed at the bottom right of the page is set to UTC by default. If you would like to set it to a more appropriate time zone where most of your visitors live, you can set the `TZ` environment variable on Heroku to one of the [accepted values](http://en.wikipedia.org/wiki/List_of_tz_database_time_zones). For example, to set the Heroku time zone to Eastern Time, you would run the following command:
 ```
 heroku config:set TZ=America/New_York -a your_heroku_app_name
