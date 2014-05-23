@@ -42,6 +42,8 @@ Jump to the [pushing your code to heroku](https://github.com/codeforamerica/ohan
 
 Jump to the [Google Analytics](https://github.com/codeforamerica/ohana-web-search/wiki/How-to-deploy-Ohana-Web-Search-to-your-Heroku-account#google-analytics) section if you want to set that up for your instance.
 
+Jump to the [Time zone configuration](https://github.com/codeforamerica/ohana-web-search/wiki/How-to-deploy-Ohana-Web-Search-to-your-Heroku-account#time-zone-configuration) section if you want to set that up for your instance.
+
 # Beginners
 Don't be daunted by the length of this tutorial. I'm very thorough and I explain things along the way so you're not just blindly running commands.
 
@@ -248,3 +250,9 @@ If you have a Google Analytics account you want to use with your app, just confi
 $ heroku config:set GOOGLE_ANALYTICS_ID=your_id -a your_app_name
 ```
 An example ID is `UA-40905632-1`.
+
+## Time Zone configuration
+When you visit a location ([example](http://ohana-web-search-demo.herokuapp.com/organizations/salvation-army/south-san-francisco-citadel-corps)), the `Last updated` time that is displayed at the bottom right of the page is set to UTC by default. If you would like to set it to a more appropriate time zone where most of your visitors live, you can set the `TZ` environment variable on Heroku to one of the [accepted values](http://en.wikipedia.org/wiki/List_of_tz_database_time_zones). For example, to set the Heroku time zone to Eastern Time, you would run the following command:
+```
+heroku config:set TZ=America/New_York -a your_heroku_app_name
+```
