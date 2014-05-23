@@ -18,7 +18,7 @@ $ script/setup_heroku -a your_app_name -o your_api_endpoint
 
 Once you've deployed your instance of the API, you can change the endpoint that Ohana Web Search points to at any time by running the following command:
 ```
-heroku config:set OHANA_API_ENDPOINT=your_api_endpoint -a your_app_name
+$ heroku config:set OHANA_API_ENDPOINT=your_api_endpoint -a your_app_name
 ```
 
 The `setup_heroku` script above will take a few minutes to run, and when it's done, you'll see the following messages:
@@ -249,5 +249,5 @@ An example ID is `UA-40905632-1`.
 ### Time Zone configuration
 When you visit a location ([example](http://ohana-web-search-demo.herokuapp.com/organizations/salvation-army/south-san-francisco-citadel-corps)), the `Last updated` time that is displayed at the bottom right of the page is set to UTC by default. If you would like to set it to a more appropriate time zone where most of your visitors live, you can set the `TZ` environment variable on Heroku to one of the [accepted values](http://en.wikipedia.org/wiki/List_of_tz_database_time_zones). For example, to set the Heroku time zone to Eastern Time, you would run the following command:
 ```
-heroku config:set TZ=America/New_York -a your_heroku_app_name
+$ heroku config:set TZ=America/New_York -a your_heroku_app_name
 ```
