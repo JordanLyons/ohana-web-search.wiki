@@ -240,11 +240,15 @@ Congrats!
 
 ## Additional optional configuration
 ### Google Analytics
-If you have a Google Analytics account you want to use with your app, just configure your Google Analytics ID environment variable on Heroku:
+If you have a Google Analytics account you want to use with your app, just set your ID and your domain name as environment variables on Heroku:
 ```
-$ heroku config:set GOOGLE_ANALYTICS_ID=your_id -a your_app_name
+$ heroku config:set GOOGLE_ANALYTICS_ID=your_id -a your_heroku_app_name
+$ heroku config:set GOOGLE_ANALYTICS_DOMAIN=your_domain_name -a your_heroku_app_name
+
 ```
-An example ID is `UA-40905632-1`.
+An example ID is `UA-40905632-1`, and an example domain is `smc-connect.org`.
+
+Note that you must have a [Universal Analytics](https://support.google.com/analytics/answer/4457764?hl=en) property for the tracking to work.
 
 ### Time Zone configuration
 When you visit a location ([example](http://ohana-web-search-demo.herokuapp.com/organizations/salvation-army/south-san-francisco-citadel-corps)), the `Last updated` time that is displayed at the bottom right of the page is set to UTC by default. If you would like to set it to a more appropriate time zone where most of your visitors live, you can set the `TZ` environment variable on Heroku to one of the [accepted values](http://en.wikipedia.org/wiki/List_of_tz_database_time_zones). For example, to set the Heroku time zone to Eastern Time, you would run the following command:
