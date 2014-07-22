@@ -1,25 +1,33 @@
 # Fast track
-If you've successfully deployed apps to Heroku on the computer you're using now, simply run the following commands from the directory of your choice.
+## Prerequisites and assumptions
 
-The assumption here is that you want to deploy [Ohana Web Search](https://github.com/codeforamerica/ohana-web-search/) so that you can search for your own data that you are exposing via your own instance of [Ohana API](https://github.com/codeforamerica/ohana-api/). If that's the case, in the instructions that follow, set `your_api_endpoint` to the endpoint URL of your Ohana API instance. Make sure you are using a full URL, including the `/api` path. If you haven't yet deployed your own instance of the API, and you just want to see if you can successfully deploy Ohana Web Search, you can set it to point to our demo API URL: http://ohana-api-demo.herokuapp.com/api
+- Your computer is already configured to deploy apps to Heroku (i.e. you have successfully deployed apps to Heroku in the past).
 
-Copy the app to your computer:
+- You have already deployed your own instance of [Ohana API](https://github.com/codeforamerica/ohana-api/) with your own data.
+
+- You will want to customize your app first before deploying to Heroku, otherwise your deployment will look just like the [generic demo version](http://ohana-web-search-demo.herokuapp.com/). 
+
+## Install the app on your computer
+Follow these [installation](https://github.com/codeforamerica/ohana-web-search/blob/master/INSTALL.md) instructions if you haven't already installed the app.
+
+## Customize your app
+Read carefully through all the options in [settings.yml](https://github.com/codeforamerica/ohana-web-search/blob/master/config/settings.yml) and make any customizations that suit your needs.
+
+## Push your code to your fork on GitHub
 ```bash
-$ git clone https://github.com/codeforamerica/ohana-web-search && cd ohana-web-search
+$ git push origin master
 ```
-Create your app on Heroku:
+
+## Create your app on Heroku
 ```bash
 $ heroku apps:create your_app_name
 ```
-Set up the necessary environment variables and add-ons on Heroku:
+
+## Configure and deploy the app to Heroku
 ```
 $ script/setup_heroku -a your_app_name -o your_api_endpoint
 ```
-
-Once you've deployed your instance of the API, you can change the endpoint that Ohana Web Search points to at any time by running the following command:
-```
-$ heroku config:set OHANA_API_ENDPOINT=your_api_endpoint -a your_app_name
-```
+`your_api_endpoint` is the URL to your instance of Ohana API, such as `http://ohana-api-demo.herokuapp.com/api`. It's always a good idea to read the [script](https://github.com/codeforamerica/ohana-web-search/blob/master/script/setup_heroku) so you know what it will install.
 
 The `setup_heroku` script above will take a few minutes to run, and when it's done, you'll see the following messages:
 
@@ -29,7 +37,7 @@ You can now visit your site at http://your_app_name.herokuapp.com
 ```
 Visit your site to make sure everything went well.
 
-If something went wrong and you see a placeholder site that looks like the screenshot below, then jump to the [pushing your code to heroku](https://github.com/codeforamerica/ohana-web-search/wiki/How-to-deploy-Ohana-Web-Search-to-your-Heroku-account#push-the-code-to-heroku) section.
+If something went wrong and you see a placeholder site that looks like the screenshot below, then jump to the [pushing your code to Heroku](https://github.com/codeforamerica/ohana-web-search/wiki/How-to-deploy-Ohana-Web-Search-to-your-Heroku-account#push-the-code-to-heroku) section.
 
 ![Heroku placeholder site](http://i.imgur.com/1gy83le.png)
 
