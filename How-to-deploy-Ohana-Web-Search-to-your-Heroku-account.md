@@ -41,7 +41,9 @@ If something went wrong and you see a placeholder site that looks like the scree
 
 ![Heroku placeholder site](http://i.imgur.com/1gy83le.png)
 
-## Additional optional configuration
+## Additional configuration
+Learn how to [allow search engines to index your site](https://github.com/codeforamerica/ohana-web-search/wiki/How-to-deploy-Ohana-Web-Search-to-your-Heroku-account#allow-search-engines-to-index-your-site).
+
 Jump to the [Google Analytics](https://github.com/codeforamerica/ohana-web-search/wiki/How-to-deploy-Ohana-Web-Search-to-your-Heroku-account#google-analytics) section if you want to set that up for your instance.
 
 Jump to the [Time Zone configuration](https://github.com/codeforamerica/ohana-web-search/wiki/How-to-deploy-Ohana-Web-Search-to-your-Heroku-account#time-zone-configuration) section if you want to set that up for your instance.
@@ -246,7 +248,15 @@ If all went well, you should see a web page like this:
 
 Congrats!
 
-## Additional optional configuration
+## Additional configuration
+### Allow search engines to index your site
+Note that search engines are blocked by default so that they don't index your site until it's ready.
+Once your site is serving your own data from your own instance of Ohana API, and once you're satisfied with the content on your site, then you can invite search engines to index your site by commenting out lines 4 and 5 in `public/robots.txt`, like so:
+```
+# User-agent: *
+# Disallow: /
+```
+
 ### Google Analytics
 If you have a Google Analytics account you want to use with your app, just set your ID and your domain name as environment variables on Heroku:
 ```
