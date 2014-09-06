@@ -1,4 +1,4 @@
-The following browser categories follow the categories listed on caniuse.com. Known functionality notes on Browser/Platforms are provided here. Stylistic differences between browsers may not be included here, but may be noted in an issue in the repository. To search for browser-specific issues, use the issue filter. For example, [this](https://github.com/codeforamerica/ohana-web-search/issues?q=is%3Aopen+is%3Aissue+Firefox) will search for all issues with Firefox in the title.
+The following browser categories follow the categories listed on [caniuse.com](http://caniuse.com). Known functionality notes on Browser/Platforms are provided here. Stylistic differences between browsers may not be included here, but may be noted in an issue in the repository. To search for browser-specific issues, use the issue filter. For example, [this](https://github.com/codeforamerica/ohana-web-search/issues?q=is%3Aopen+is%3Aissue+Firefox) will search for all issues with Firefox in the title.
 
 ## Internet Explorer
 Tested on IE8 and later. Polyfills are provided for IE8 and IE9.
