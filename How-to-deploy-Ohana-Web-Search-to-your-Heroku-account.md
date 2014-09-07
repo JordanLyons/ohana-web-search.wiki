@@ -161,26 +161,23 @@ $ heroku command --app your_app_name
 ```
 
 ## Set the required environment variables on Heroku
-Environment variables allow you to keep sensitive and confidential information such as passwords, API keys, and secret tokens out of your public GitHub repository. They also allow you to define parameters that could change depending on the environment. For example, since the Ohana API is an open-source project that can be deployed by different people on different domain names, we wouldn't want to hardcode the URL for the API. So, in the [ohanapi.rb](https://github.com/codeforamerica/ohana-web-search/blob/master/config/initializers/ohanapi.rb#L8) file, instead of setting `config.api_endpoint` to `http://ohanapi.herokuapp.com/api` (which is the URL of the original Ohana API), we tell it to look first in `ENV["OHANA_API_ENDPOINT"]` to let people like you, who want to deploy their own version of the API, to set the `OHANA_API_ENDPOINT` environment variable to their own API URL. Read more about this recommended practice in the [Config section of The Twelve-Factor App](http://12factor.net/config).
+Environment variables allow you to keep sensitive and confidential information such as passwords, API keys, and secret tokens out of your public GitHub repository. Another advantage is that you can make changes in a production environment (such as Heroku) by simply changing the value of the environment variable, as opposed to making code changes and having to push them to apply the new setting. Read more about this recommended practice in the [Config section of The Twelve-Factor App](http://12factor.net/config).
 
-Now that we understand why, let's set our first environment variable, `OHANA_API_ENDPOINT`:
+To learn about all the environment variables you can configure, read the comments in [application.example.yml](https://github.com/codeforamerica/ohana-web-search/blob/master/config/application.example.yml).
+
+Setting an environment variable on Heroku is very easy, and always follows the same pattern:
 
 ```
-$ heroku config:set OHANA_API_ENDPOINT=your_api_url/api
+$ heroku config:set ENV_VAR=value
 ```
-`your_api_url/api` would be something like `http://ohanapi.herokuapp.com/api`
+For example, to set the `OHANA_API_ENDPOINT` environment variable to `http://ohana-api-demo.herokuapp.com/api`, run the following commmand:
+```
+$ heroku config:set OHANA_API_ENDPOINT=http://ohana-api-demo.herokuapp.com/api
+```
+Repeat this for any environment variable you want to set, making sure to at least set the required ones: `OHANA_API_ENDPOINT`, `DOMAIN_NAME`, and `CANONICAL_URL`.
 
-The next one will set the `DOMAIN_NAME` variable that is used to [set a cookie for the Google Translate feature](https://github.com/codeforamerica/ohana-web-search/blob/master/app/controllers/application_controller.rb):
-```
-$ heroku config:set DOMAIN_NAME=herokuapp.com
-```
-Next, we will set the `CANONICAL_URL` variable that will come in handy if you ever set up a custom domain name for your Heroku app. You can read more about this variable in [production.rb](https://github.com/codeforamerica/ohana-web-search/blob/master/config/environments/production.rb#L4-52):
-```
-$ heroku config:set CANONICAL_URL=your_app_name.herokuapp.com
-```
-Note that even if you're still using the `herokuapp.com` domain, you still need to set `CANONICAL_URL`, otherwise your site will never load.
-
-The next variable requires that you generate a random 128-character string. There are many ways to [generate a random string from the command line](http://www.howtogeek.com/howto/30184/). Here is one of them that should work on both Mac and Windows:
+In addition to the variables listed in `application.example.yml`, you'll also need to set `SECRET_TOKEN`
+to a random 128-character string. There are many ways to [generate a random string from the command line](http://www.howtogeek.com/howto/30184/). Here is one of them that should work on both Mac and Windows:
 ```
 $ cat /dev/random | LC_CTYPE=C tr -dc "[:alnum:]" | head -c 128 && echo
 ```
@@ -195,10 +192,9 @@ $ heroku config:set SECRET_TOKEN=your_other_random_string
 ![random string generator](https://www.evernote.com/shard/s4/sh/91fb76cd-3eed-4bf0-a40e-fa1d13cd3bb8/b37aba6edfc5990850308bad0df1a739/deep/0/Random-String-Generator---The-Lost-Site.png)
 
 ## Install the required add-ons
-Heroku add-ons provide a very convenient and easy way to use various development tools. [Mandrill by MailChimp](https://addons.heroku.com/mandrill) is used to send emails to you when people submit feedback from the site. [Memcachier](https://addons.heroku.com/memcachier) allows you to cache various portions of the site to speed it up, and so you don't have to make a new API request for every page visit. [New Relic](https://addons.heroku.com/newrelic) is a great monitoring tool that can also be used to make sure your Heroku app never goes to sleep, even if it's only using 1 dyno.
+Heroku add-ons provide a very convenient and easy way to use various development tools. [Mandrill by MailChimp](https://addons.heroku.com/mandrill) is used to send emails to you when people submit feedback from the site. [Memcachier](https://addons.heroku.com/memcachier) allows you to cache various portions of the site to speed it up, and so you don't have to make a new API request for every page visit.
 ```
 $ heroku addons:add memcachier
-$ heroku addons:add newrelic
 $ heroku addons:add mandrill
 ```
 
