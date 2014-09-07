@@ -2,7 +2,7 @@ If you've forked the project to customize and deploy it for your own city/county
 
 1. Add a remote called `upstream` that points to `https://github.com/codeforamerica/ohana-web-search.git`. GitHub covers this in their [Syncing a fork](https://help.github.com/articles/syncing-a-fork) article.
 
-2. Once you're ready to pull in changes from upstream, create a new branch off of the master branch of your fork, then fetch and merge upstream, **but read the note below first**.
+2. Once you're ready to pull in changes from upstream, create a new branch off of the master branch of your fork, then fetch and merge upstream, **but read the note about handling conflicts below first**.
 ```
 # make sure your local master branch is in sync with your fork
 git checkout master
