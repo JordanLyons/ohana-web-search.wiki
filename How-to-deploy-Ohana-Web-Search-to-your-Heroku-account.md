@@ -48,6 +48,9 @@ Jump to the [Google Analytics](https://github.com/codeforamerica/ohana-web-searc
 
 Jump to the [Time Zone configuration](https://github.com/codeforamerica/ohana-web-search/wiki/How-to-deploy-Ohana-Web-Search-to-your-Heroku-account#time-zone-configuration) section if you want to set that up for your instance.
 
+## Note on precompiling assets locally (for developers)
+If you want to precompile production assets locally, you'll want to make sure your production `DOMAIN_NAME` config var is set correctly in `application.yml`. Because the `DOMAIN_NAME` variable is used inside a [JS file](https://github.com/codeforamerica/ohana-web-search/blob/master/app/assets/javascripts/util/cookie.js.erb#L25), it will get set at precompilation time, which means that the app will only work properly on that same domain name. Therefore, to be able to test the app on a staging server, you'll need to set up a subdomain for your staging server. For example, if your production `DOMAIN_NAME` is `smc-connect.org`, you would host your staging server at `staging.smc-connect.org`.
+
 # Beginners
 Don't be daunted by the length of this tutorial. I'm very thorough and I explain things along the way so you're not just blindly running commands.
 
