@@ -1,4 +1,6 @@
-1. **Add SauceLabs environment variables**. In `config/application.yml`, add your SauceLabs username and password. A SauceLabs Open Sauce account can be created for free if your project is open source ([create an account](https://saucelabs.com/opensauce)). Also, add a `RUN_ON_SAUCE` environment variable with the value or `true` (run on SauceLabs), or `false` or commented out (don't run on SauceLabs).
+1. **Add SauceLabs environment variables**. In `config/application.yml`, add your SauceLabs username and password. A SauceLabs Open Sauce account can be created for free if your project is open source ([create an account](https://saucelabs.com/opensauce)). The Access Key can be found in the lower-left of the Sauce Labs web panel after logging in. 
+
+Additionally, add a `RUN_ON_SAUCE` environment variable with the value or `true` (run on SauceLabs), or `false` or commented out (don't run on SauceLabs):
 
   ```ruby
   SAUCE_USERNAME: <YOUR_SAUCE_LABS_USERNAME>
