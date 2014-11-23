@@ -1,4 +1,4 @@
-If you get a large number of failures when running `rspec` tests that look something like:
+If you get a large number of failures when running `script/test` that look something like:
 
 ```
 URI::InvalidURIError: bad URI(is not URI?): http://ohanapi.herokuapp.com/api/locations/521d33a01974fcdb2b0026a9?api_token=<API_TOKEN>
