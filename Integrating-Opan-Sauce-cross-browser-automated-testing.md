@@ -117,4 +117,6 @@
   end
   ```
 
-7. **Run tests**. From the command line, run the tests with `script/test` and observe the output from SauceLabs. You can also [log into](https://saucelabs.com/login) your SauceLabs account to see the tests running.
+7. **Restart environment**. Stop (`Ctrl`+`c`) and start the server (`rails s -p 4000`). Stop and start spring (`stop spring` and `start spring`, respectively).
+
+8. **Run tests**. From the command line, run the tests with `script/test` and observe the output from SauceLabs. You can also [log into](https://saucelabs.com/login) your SauceLabs account to see the tests running.
