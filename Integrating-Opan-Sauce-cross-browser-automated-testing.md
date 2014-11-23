@@ -109,7 +109,7 @@
   end
   ```
 
-6. **Flag tests to run on SauceLabs**. Add `:sauce => ENV['RUN_ON_SAUCE']` to any test you want to run on SauceLabs. For example:
+6. **Flag tests to run on SauceLabs**. Add `:sauce => ENV['RUN_ON_SAUCE']` to all tests you want to run on SauceLabs. **Tests that are not flagged to run on Sauce may fail when SauceLabs testing is run**. For example:
 
   ```ruby
   feature 'homepage search', :sauce => ENV['RUN_ON_SAUCE'] do
