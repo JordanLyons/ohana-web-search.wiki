@@ -119,4 +119,4 @@
 
 7. **Restart environment**. Stop and start the web server (from the command line, press `ctrl`+`c` and enter `rails s -p 4000`, respectively). Stop and start spring (`stop spring` and `start spring`, respectively).
 
-8. **Run tests**. From the command line, run the tests with `script/test` and observe the output from SauceLabs. You can also [log into](https://saucelabs.com/login) your SauceLabs account to see the tests running.
+8. **Run tests**. From the command line, run the tests with `script/test` and observe the output from SauceLabs (console will display `[Connecting to Sauce Labs...]`). You can also [log into](https://saucelabs.com/login) your SauceLabs account to see the tests running.
