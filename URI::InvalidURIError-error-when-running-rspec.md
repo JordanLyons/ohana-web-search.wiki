@@ -6,4 +6,4 @@ URI::InvalidURIError: bad URI(is not URI?): http://ohanapi.herokuapp.com/api/loc
 
 It may mean that the environmental variable `<API_TOKEN>` is not configured properly. 
 
-Check that you have `/config/application.yml` present in the project directory and that it is configured per the instructions at [https://github.com/codeforamerica/ohana-web-search#set-up-the-environment-variables](https://github.com/codeforamerica/ohana-web-search#set-up-the-environment-variables)
+Check that you have `/config/application.yml` present in the project directory and that it is configured per the instructions at [https://github.com/codeforamerica/ohana-web-search/blob/master/INSTALL.md#configure-environment-variables](https://github.com/codeforamerica/ohana-web-search/blob/master/INSTALL.md#configure-environment-variables)
