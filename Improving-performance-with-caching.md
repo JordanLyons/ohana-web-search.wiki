@@ -9,10 +9,11 @@ $ heroku config:set ENABLE_CACHING=true -a your_heroku_app_name
 
 When page caching is enabled, it will store the page in Memcached via the [MemCachier add-on on Heroku](https://addons.heroku.com/memcachier) (by default) so that the next time any browser requests that same page, it will be served from cache instead of the server. In addition to the app storing the page in Memcached, most modern browsers will also store the page in their cache, and will send an `If-Modified-Since` date and an `If-None-Match` Etag in the Request Headers to ask the server if a newer version exists.
 
-The server will determine whether or not a newer version of the page is available by comparing both the `updated_at` fields in the API response, and the current Git commit's SHA-1. This means that if you push changes to the page, the cache will be automatically invalidated for your convenience, and to allow your visitors to see the latest changes.
+The server will determine whether or not a newer version of the page is available by comparing both the `updated_at` fields in the API response, and the current Git commit's SHA-1. This means that if you push changes to the page, the browser cache will be automatically invalidated.
 
 Note that this is only one caching solution. For other caching strategies, visit the following resources:
 
-[https://devcenter.heroku.com/articles/http-caching-ruby-rails(https://devcenter.heroku.com/articles/http-caching-ruby-rails)
+[https://devcenter.heroku.com/articles/http-caching-ruby-rails](https://devcenter.heroku.com/articles/http-caching-ruby-rails)
 [https://devcenter.heroku.com/articles/caching-strategies](https://devcenter.heroku.com/articles/caching-strategies)
 [http://railscasts.com/episodes/321-http-caching](http://railscasts.com/episodes/321-http-caching)
+[http://brandonhilkert.com/blog/understanding-the-rails-cache-id-environment-variable/](http://brandonhilkert.com/blog/understanding-the-rails-cache-id-environment-variable/)
