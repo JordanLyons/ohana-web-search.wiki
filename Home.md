@@ -1,5 +1,6 @@
 ###Deployment
 - [[How to deploy Ohana Web Search to your Heroku account]]
+- [[Improving performance with caching]]
 
 ###Browser/Platform Support
 - [[Known browser and platform support issues and notes]]
