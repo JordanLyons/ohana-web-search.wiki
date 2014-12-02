@@ -31,3 +31,4 @@ Also make sure to set the following key in the development section of your `conf
 ```
 ENABLE_CACHING: 'true'
 ```
+Then uncomment lines 22-28 in [development.rb](https://github.com/codeforamerica/ohana-web-search/blob/master/config/environments/development.rb#L22-28).
