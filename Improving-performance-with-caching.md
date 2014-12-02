@@ -17,3 +17,17 @@ Note that this is only one caching solution. For other caching strategies, visit
 [https://devcenter.heroku.com/articles/caching-strategies](https://devcenter.heroku.com/articles/caching-strategies)
 [http://railscasts.com/episodes/321-http-caching](http://railscasts.com/episodes/321-http-caching)
 [http://brandonhilkert.com/blog/understanding-the-rails-cache-id-environment-variable/](http://brandonhilkert.com/blog/understanding-the-rails-cache-id-environment-variable/)
+
+## Testing caching in development
+You'll need to install Memcached if you don't already have it.
+On OS X, the easiest way to install it is via Homebrew:
+
+```
+brew install memcached
+```
+For other operating systems, visit the [Memcached](http://memcached.org/downloads) website.
+
+Also make sure to set the following key in the development section of your `config/application.yml` file:
+```
+ENABLE_CACHING: 'true'
+```
