@@ -13,7 +13,7 @@ Autofill highlight becomes stuck (noted in https://github.com/codeforamerica/oha
 No issues noted.
 
 ## Opera
-If popups are open and window is resized, the popup arrow may shift (noted in https://github.com/codeforamerica/ohana-web-search/issues/176)
+If popups are open and window is resized, the popup arrow may shift (noted in https://github.com/codeforamerica/ohana-web-search/issues/176). This was observed in Opera 12.6 and is resolved in newer versions.
 
 ## iOS Safari
 Clear (x) buttons in the text search inputs may overlap the text (noted in https://github.com/codeforamerica/ohana-web-search/issues/572).
