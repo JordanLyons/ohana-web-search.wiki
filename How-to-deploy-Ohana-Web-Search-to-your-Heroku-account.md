@@ -46,7 +46,7 @@ Learn how to [allow search engines to index your site](https://github.com/codefo
 
 Jump to the [Google Analytics](https://github.com/codeforamerica/ohana-web-search/wiki/How-to-deploy-Ohana-Web-Search-to-your-Heroku-account#google-analytics) section if you want to set that up for your instance.
 
-Jump to the [Time Zone configuration](https://github.com/codeforamerica/ohana-web-search/wiki/How-to-deploy-Ohana-Web-Search-to-your-Heroku-account#time-zone-configuration) section if you want to set that up for your instance.
+Learn how to [set up SSL for your custom domain](https://github.com/codeforamerica/ohana-web-search/wiki/How-to-deploy-Ohana-Web-Search-to-your-Heroku-account#using-ssl-with-a-custom-domain)
 
 ## Note on precompiling assets locally (for developers)
 If you want to precompile production assets locally, you'll want to make sure your production `DOMAIN_NAME` config var is set correctly in `application.yml`. Because the `DOMAIN_NAME` variable is used inside a [JS file](https://github.com/codeforamerica/ohana-web-search/blob/master/app/assets/javascripts/util/cookie.js.erb#L25), it will get set at precompilation time, which means that the app will only work properly on that same domain name. Therefore, to be able to test the app on a staging server, you'll need to set up a subdomain for your staging server. For example, if your production `DOMAIN_NAME` is `smc-connect.org`, you would host your staging server at `staging.smc-connect.org`.
@@ -267,8 +267,20 @@ An example ID is `UA-40905632-1`, and an example domain is `smc-connect.org`.
 
 Note that you must have a [Universal Analytics](https://support.google.com/analytics/answer/4457764?hl=en) property for the tracking to work.
 
-### Time Zone configuration
-When you visit a location ([example](http://ohana-web-search-demo.herokuapp.com/organizations/salvation-army/south-san-francisco-citadel-corps)), the `Last updated` time that is displayed at the bottom right of the page is set to UTC by default. If you would like to set it to a more appropriate time zone where most of your visitors live, you can set the `TZ` environment variable on Heroku to one of the [accepted values](http://en.wikipedia.org/wiki/List_of_tz_database_time_zones). For example, to set the Heroku time zone to Eastern Time, you would run the following command:
+### Using SSL with a custom domain
+Once you've deployed your app to Heroku and verified that it works, you'll most likely want to use a custom domain name to make your site look more official. Because the app is configured to use SSL by default, you'll need to obtain and configure an SSL certificate first. This is highly recommended to encrypt the passwords entered by the users of the admin and developer portals.
+
+If you need to temporarily turn off SSL on Heroku, you can set the `ENABLE_HTTPS` environment variable to a value other than `yes`. For example:
 ```
-$ heroku config:set TZ=America/New_York -a your_heroku_app_name
+heroku config:set ENABLE_HTTPS=no -a your_heroku_app_name
 ```
+Whenever you turn HTTPS on or off, make sure to update the `OHANA_API_ENDPOINT` in your [Ohana Web Search](https://github.com/codeforamerica/ohana-web-search) instance to point to the correct version of the API. In other words, if you had already deployed a non-HTTPS version of the API, and later set `ENABLE_HTTPS=yes`, then you will need to update the `http` part of your `OHANA_API_ENDPOINT` (in Ohana Web Search) to `https`.
+
+Note that SSL support is provided by default for *.herokuapp.com domains and is free. Obtaining an SSL certificate is only required if you want to use a custom domain name. If you have the money, and prefer to use a service that takes care of everything for you, you can use the [Expedited SSL add-on](https://addons.heroku.com/expeditedssl) on Heroku. For much less money, but a little more work, you can use [SSLMate](https://sslmate.com/).
+
+Read more about using SSL on Heroku here:
+http://derwiki.tumblr.com/post/107534825651/sslmate-the-simple-inexpensive-ssl-certificate
+
+https://devcenter.heroku.com/articles/ssl-endpoint
+
+https://devcenter.heroku.com/articles/expeditedssl
