@@ -46,7 +46,7 @@ Learn how to [allow search engines to index your site](https://github.com/codefo
 
 Jump to the [Google Analytics](https://github.com/codeforamerica/ohana-web-search/wiki/How-to-deploy-Ohana-Web-Search-to-your-Heroku-account#google-analytics) section if you want to set that up for your instance.
 
-Learn how to [set up SSL for your custom domain](https://github.com/codeforamerica/ohana-web-search/wiki/How-to-deploy-Ohana-Web-Search-to-your-Heroku-account#using-ssl-with-a-custom-domain)
+Learn how to [set up SSL for your custom domain](https://github.com/codeforamerica/ohana-web-search/wiki/How-to-deploy-Ohana-Web-Search-to-your-Heroku-account#using-ssl-with-a-custom-domain).
 
 ## Note on precompiling assets locally (for developers)
 If you want to precompile production assets locally, you'll want to make sure your production `DOMAIN_NAME` config var is set correctly in `application.yml`. Because the `DOMAIN_NAME` variable is used inside a [JS file](https://github.com/codeforamerica/ohana-web-search/blob/master/app/assets/javascripts/util/cookie.js.erb#L25), it will get set at precompilation time, which means that the app will only work properly on that same domain name. Therefore, to be able to test the app on a staging server, you'll need to set up a subdomain for your staging server. For example, if your production `DOMAIN_NAME` is `smc-connect.org`, you would host your staging server at `staging.smc-connect.org`.
@@ -274,9 +274,8 @@ If you need to temporarily turn off SSL on Heroku, you can set the `ENABLE_HTTPS
 ```
 heroku config:set ENABLE_HTTPS=no -a your_heroku_app_name
 ```
-Whenever you turn HTTPS on or off, make sure to update the `OHANA_API_ENDPOINT` in your [Ohana Web Search](https://github.com/codeforamerica/ohana-web-search) instance to point to the correct version of the API. In other words, if you had already deployed a non-HTTPS version of the API, and later set `ENABLE_HTTPS=yes`, then you will need to update the `http` part of your `OHANA_API_ENDPOINT` (in Ohana Web Search) to `https`.
 
-Note that SSL support is provided by default for *.herokuapp.com domains and is free. Obtaining an SSL certificate is only required if you want to use a custom domain name. If you have the money, and prefer to use a service that takes care of everything for you, you can use the [Expedited SSL add-on](https://addons.heroku.com/expeditedssl) on Heroku. For much less money, but a little more work, you can use [SSLMate](https://sslmate.com/).
+Note that SSL support is provided by default for *.herokuapp.com domains and is free. Obtaining an SSL certificate is only required if you want to use a custom domain name. If you have the money, and prefer to use a service that takes care of everything for you, you can use the [Expedited SSL add-on](https://addons.heroku.com/expeditedssl) on Heroku. For much less money, and just a few more minutes of your time, you can use [SSLMate](https://sslmate.com/).
 
 Read more about using SSL on Heroku here:
 http://derwiki.tumblr.com/post/107534825651/sslmate-the-simple-inexpensive-ssl-certificate
