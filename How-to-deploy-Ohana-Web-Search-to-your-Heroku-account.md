@@ -11,7 +11,7 @@
 Follow these [installation](https://github.com/codeforamerica/ohana-web-search/blob/master/INSTALL.md) instructions if you haven't already installed the app.
 
 ## Customize your app
-Read carefully through all the options in [settings.yml](https://github.com/codeforamerica/ohana-web-search/blob/master/config/settings.yml) and make any customizations that suit your needs.
+Read the [customization documentation](https://github.com/codeforamerica/ohana-web-search/blob/master/CUSTOMIZE.md) and make any changes that suit your needs.
 
 ## Push your code to your fork on GitHub
 ```bash
