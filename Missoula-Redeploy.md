@@ -1,4 +1,4 @@
-The [Missoula Redeploy]( of Code for America's Ohana Web Search was implemented at the June 2016 Missoula Civic Hackathon.
+The [Missoula Redeploy](https://missoulaconnect.herokuapp.com/) of Code for America's Ohana Web Search was implemented at the June 2016 Missoula Civic Hackathon.
 
 [This YouTube video](https://www.youtube.com/watch?v=qvHTzrHg2Tk) explains the need for Open Referral.
 
