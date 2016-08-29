@@ -1,4 +1,4 @@
-The [Missoula Redeploy](https://missoulaconnect.herokuapp.com/) of Code for America's Ohana Web Search was implemented at the June 2016 Missoula Civic Hackathon.
+The [Missoula Redeploy](https://missoulaconnect.herokuapp.com/) of Code for America's Ohana Web Search was implemented at the June 2016 Missoula Civic Hackathon by community volunteers and staff from Missoula Aging Services.
 
 [This YouTube video](https://www.youtube.com/watch?v=qvHTzrHg2Tk) explains the need for Open Referral. See the links below for Open Referral resources.
 
@@ -18,3 +18,5 @@ These could be good projects for future civic hackathons, group projects for stu
 ##Other Local Resource Databases
 * [Montana 211](http://www.montana211.org/)
 * [Montana ADRC Resource Database](http://montana-adrc.org/)
+
+For questions about the website, [contact Jordan Lyons at Missoula Aging Services](mailto:JLyons@MissoulaAgingServices.org).
